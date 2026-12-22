@@ -1,0 +1,1543 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Fresh sourdough, artisan pastries, specialty coffee, custom cakes, and table reservations on Saharanpur Road, Dehradun." />
+  <meta name="theme-color" content="#231712" />
+  <meta name="robots" content="index, follow" />
+  <meta property="og:type" content="restaurant" />
+  <meta property="og:title" content="The Oven &amp; Bean | Artisan Bakery &amp; Café in Dehradun" />
+  <meta property="og:description" content="Slow-fermented sourdough, flaky pastries, specialty coffee, custom cakes, and easy table reservations in Dehradun." />
+  <meta property="og:image" content="https://images.unsplash.com/photo-1509440159596-0249088772ff?auto=format&amp;fit=crop&amp;w=1200&amp;q=85" />
+  <meta property="og:locale" content="en_IN" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="The Oven &amp; Bean | Dehradun" />
+  <meta name="twitter:description" content="Artisan bakery, specialty coffee, custom cakes, and table reservations." />
+  <title>The Oven &amp; Bean | Artisan Bakery &amp; Specialty Café — Saharanpur Road, Dehradun</title>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Bakery",
+    "name": "The Oven & Bean",
+    "description": "Artisan bakery and specialty café in Dehradun.",
+    "telephone": "+91-8957812308",
+    "address": {
+      "@type": "PostalAddress",
+      "streetAddress": "142/4 Saharanpur Road",
+      "addressLocality": "Dehradun",
+      "addressRegion": "Uttarakhand",
+      "postalCode": "248001",
+      "addressCountry": "IN"
+    },
+    "openingHours": "Mo-Su 07:00-22:30",
+    "servesCuisine": ["Bakery", "Cafe", "Desserts", "Coffee"]
+  }
+  </script>
+  <!-- Google Fonts: Playfair Display & Plus Jakarta Sans -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            cream: '#FAF6F0',
+            sand: '#F1E9DD',
+            espresso: '#231712',
+            roast: '#433027',
+            terracotta: '#C66B3D',
+            terracottaDark: '#A8552B',
+            sage: '#4A5D4E',
+          },
+          fontFamily: {
+            serif: ['"Playfair Display"', 'Georgia', 'serif'],
+            sans: ['"Plus Jakarta Sans"', 'system-ui', 'sans-serif'],
+          },
+        },
+      },
+    };
+  </script>
+  <style>
+    :root {
+      --bg-cream: #FAF6F0;
+      --bg-sand: #F1E9DD;
+      --text-espresso: #231712;
+      --accent-terracotta: #C66B3D;
+      --accent-sage: #4A5D4E;
+    }
+
+    body {
+      background-color: var(--bg-cream);
+      color: var(--text-espresso);
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      overflow-x: hidden;
+    }
+
+    h1, h2, h3, h4, .font-serif {
+      font-family: 'Playfair Display', serif;
+    }
+
+    /* Custom subtle scrollbar */
+    ::-webkit-scrollbar {
+      width: 8px;
+      height: 8px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #F1E9DD;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #C66B3D;
+      border-radius: 9999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #A8552B;
+    }
+
+    /* Card hover micro-interactions */
+    .menu-card {
+      transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.28s ease;
+    }
+    .menu-card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 18px 36px -12px rgba(35, 23, 18, 0.14);
+    }
+
+    .menu-card img {
+      transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .menu-card:hover img {
+      transform: scale(1.06);
+    }
+
+    /* Hide horizontal scrollbar on filter pills */
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+
+    /* Toast slide-in animation */
+    @keyframes slideUpFade {
+      from {
+        opacity: 0;
+        transform: translateY(16px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+    .toast-enter {
+      animation: slideUpFade 0.3s ease forwards;
+    }
+
+    @media print {
+      body * {
+        visibility: hidden !important;
+      }
+      #booking-confirmation-modal,
+      #booking-confirmation-modal * {
+        visibility: visible !important;
+      }
+      #booking-confirmation-modal {
+        position: absolute !important;
+        inset: 0 !important;
+        display: block !important;
+        padding: 0 !important;
+        background: white !important;
+      }
+      #booking-confirmation-modal [data-print-hide] {
+        display: none !important;
+      }
+    }
+  </style>
+</head>
+<body class="bg-cream text-espresso antialiased selection:bg-terracotta selection:text-white">
+
+  <!-- ==================== STICKY GLASSMORPHISM NAVBAR ==================== -->
+  <header class="sticky top-0 z-40 bg-cream/90 backdrop-blur-md border-b border-espresso/10">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between h-20">
+        <!-- Brand Logo -->
+        <a href="#home" class="flex items-center gap-3 group">
+          <div class="w-11 h-11 rounded-2xl bg-espresso text-cream flex items-center justify-center shadow-md group-hover:bg-terracotta transition-colors">
+            <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M12 3c-4.97 0-9 3.582-9 8 0 2.91 1.747 5.458 4.365 6.866L7 21h10l-.365-3.134C19.253 16.458 21 13.91 21 11c0-4.418-4.03-8-9-8z" />
+              <path stroke-linecap="round" stroke-linejoin="round" d="M8 11h8M9 14h6" />
+            </svg>
+          </div>
+          <div>
+            <span class="font-serif text-xl sm:text-2xl font-bold tracking-tight text-espresso block leading-none">The Oven &amp; Bean</span>
+            <span class="text-[11px] uppercase tracking-[0.2em] text-terracotta font-semibold">Saharanpur Road • Dehradun</span>
+          </div>
+        </a>
+
+        <!-- Desktop Navigation Links -->
+        <nav class="hidden lg:flex items-center gap-7 text-sm font-medium text-roast">
+          <a href="#home" class="hover:text-terracotta transition-colors">Home</a>
+          <a href="#catalog" class="hover:text-terracotta transition-colors">Menu &amp; Materials</a>
+          <a href="#about" class="hover:text-terracotta transition-colors">Our Story</a>
+          <a href="#reviews" class="hover:text-terracotta transition-colors">Reviews</a>
+          <a href="#reservations" class="hover:text-terracotta transition-colors">Book &amp; Order</a>
+        </nav>
+
+        <!-- Action Buttons: Order Bag + Mobile Menu -->
+        <div class="flex items-center gap-2.5 sm:gap-3">
+          <a
+            href="#reservations"
+            class="hidden sm:inline-flex items-center px-4 py-2.5 rounded-xl bg-sand hover:bg-espresso/10 text-espresso border border-espresso/15 text-xs sm:text-sm font-semibold transition-all"
+          >
+            Reserve Table
+          </a>
+
+          <!-- Interactive Cart / Inquiry Bag Button -->
+          <button
+            onclick="toggleCartDrawer(true)"
+            class="relative inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-espresso hover:bg-terracotta text-cream text-xs sm:text-sm font-semibold shadow-sm transition-all cursor-pointer"
+          >
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z" />
+            </svg>
+            <span>Order Bag</span>
+            <span id="nav-cart-count" class="inline-flex items-center justify-center min-w-[20px] h-5 px-1.5 rounded-full bg-terracotta text-white text-xs font-bold">0</span>
+          </button>
+
+          <!-- Mobile Hamburger Toggle -->
+          <button
+            id="mobile-menu-btn"
+            onclick="toggleMobileMenu()"
+            aria-label="Toggle Menu"
+            class="lg:hidden p-2.5 rounded-xl bg-sand text-espresso hover:bg-espresso hover:text-cream transition-colors cursor-pointer"
+          >
+            <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16" />
+            </svg>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Mobile Navigation Drawer -->
+    <div id="mobile-menu" class="hidden lg:hidden bg-cream border-t border-espresso/10 px-4 pt-3 pb-6 space-y-2 shadow-xl">
+      <a href="#home" onclick="toggleMobileMenu()" class="block px-4 py-3 rounded-xl hover:bg-sand font-medium">Home</a>
+      <a href="#catalog" onclick="toggleMobileMenu()" class="block px-4 py-3 rounded-xl hover:bg-sand font-medium">Menu &amp; 55+ Materials</a>
+      <a href="#about" onclick="toggleMobileMenu()" class="block px-4 py-3 rounded-xl hover:bg-sand font-medium">Our Story &amp; Craft</a>
+      <a href="#reviews" onclick="toggleMobileMenu()" class="block px-4 py-3 rounded-xl hover:bg-sand font-medium">Local Reviews</a>
+      <a href="#reservations" onclick="toggleMobileMenu()" class="block px-4 py-3 rounded-xl hover:bg-sand font-medium">Book &amp; Order</a>
+    </div>
+  </header>
+
+  <div class="bg-espresso px-4 py-2 text-center text-xs text-cream/90">
+    Student demo concept — verify business details, contact information, menu, and reviews before publishing.
+  </div>
+
+  <!-- ==================== FULL-BLEED HERO SECTION ==================== -->
+  <section id="home" class="relative overflow-hidden pt-8 pb-16 sm:pt-14 sm:pb-24 lg:pt-20 lg:pb-28">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
+        <!-- Left Content -->
+        <div class="lg:col-span-6 space-y-6 text-center lg:text-left">
+          <div class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-sand border border-espresso/10 text-xs sm:text-sm font-semibold text-roast">
+            <span class="w-2 h-2 rounded-full bg-terracotta animate-pulse"></span>
+            <span>142/4 Saharanpur Road, Dehradun • Open 7:00 AM – 10:30 PM</span>
+          </div>
+
+          <h1 class="font-serif text-4xl sm:text-5xl lg:text-6xl font-bold text-espresso leading-[1.12] tracking-tight">
+            Slow-Fermented <span class="italic text-terracotta">Sourdough</span>, Flaky Pastries &amp; Mountain Roast Coffee.
+          </h1>
+
+          <p class="text-base sm:text-lg text-roast/90 max-w-xl mx-auto lg:mx-0 leading-relaxed">
+            Welcome to <strong>The Oven &amp; Bean Bakery &amp; Café</strong>—Dehradun’s neighborhood artisan bakehouse. Explore over <strong>55 handcrafted breads, viennoiserie, specialty brews, celebration cakes, and home-baking kits</strong> made with organic Himalayan ingredients.
+          </p>
+
+          <!-- Dual Primary Hero CTAs -->
+          <div class="flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-3.5 pt-2">
+            <a
+              href="#catalog"
+              data-track="explore_menu"
+              class="w-full sm:w-auto px-7 py-4 rounded-2xl bg-terracotta hover:bg-terracottaDark text-white font-semibold text-sm sm:text-base shadow-lg shadow-terracotta/25 transition-all text-center"
+            >
+              Explore 55+ Materials &amp; Menu
+            </a>
+            <a
+              href="#reservations"
+              data-track="reserve_table_cta"
+              class="w-full sm:w-auto px-7 py-4 rounded-2xl bg-espresso hover:bg-roast text-cream font-semibold text-sm sm:text-base transition-all text-center"
+            >
+              Book a Table / Custom Cake
+            </a>
+          </div>
+
+          <!-- Trust Highlights Strip -->
+          <div class="grid grid-cols-3 gap-4 pt-6 border-t border-espresso/10 max-w-lg mx-auto lg:mx-0">
+            <div>
+              <p class="font-serif text-xl sm:text-2xl font-bold text-espresso">4.9 ★</p>
+              <p class="text-xs sm:text-sm text-roast/80">Google Rating</p>
+            </div>
+            <div>
+              <p class="font-serif text-xl sm:text-2xl font-bold text-sage">100% Eggless</p>
+              <p class="text-xs sm:text-sm text-roast/80">Dedicated Options</p>
+            </div>
+            <div>
+              <p class="font-serif text-xl sm:text-2xl font-bold text-terracotta">7 AM Bake</p>
+              <p class="text-xs sm:text-sm text-roast/80">Fresh Stone-Hearth</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right Visual Collage -->
+        <div class="lg:col-span-6 relative">
+          <div class="grid grid-cols-12 gap-4 items-center">
+            <div class="col-span-7">
+              <div class="rounded-3xl overflow-hidden shadow-2xl border-4 border-white aspect-[4/5] bg-sand">
+                <img
+                  src="https://images.unsplash.com/photo-1509440159596-0249088772ff?auto=format&fit=crop&w=900&q=80"
+                  alt="Freshly baked artisan sourdough loaves at The Oven & Bean Dehradun"
+                  onerror="handleImgError(this, 'Artisan Sourdough')"
+                  class="w-full h-full object-cover"
+                />
+              </div>
+            </div>
+            <div class="col-span-5 space-y-4">
+              <div class="rounded-3xl overflow-hidden shadow-xl border-4 border-white aspect-square bg-sand">
+                <img
+                  src="https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?auto=format&fit=crop&w=700&q=80"
+                  alt="Specialty pour-over and espresso coffee"
+                  onerror="handleImgError(this, 'Specialty Coffee')"
+                  class="w-full h-full object-cover"
+                />
+              </div>
+              <div class="rounded-3xl overflow-hidden shadow-xl border-4 border-white aspect-[4/3] bg-sand">
+                <img
+                  src="https://images.unsplash.com/photo-1555507036-ab1f4038808a?auto=format&fit=crop&w=700&q=80"
+                  alt="Flaky French butter croissants"
+                  onerror="handleImgError(this, 'Butter Croissants')"
+                  class="w-full h-full object-cover"
+                />
+              </div>
+            </div>
+          </div>
+
+          <!-- Floating Quality Badge -->
+          <div class="hidden sm:flex items-center gap-3.5 bg-white/95 backdrop-blur-md p-4 rounded-2xl shadow-xl border border-espresso/10 absolute -bottom-5 left-6">
+            <div class="w-12 h-12 rounded-xl bg-sage/15 text-sage flex items-center justify-center font-serif font-bold text-xl">
+              36h
+            </div>
+            <div>
+              <p class="text-sm font-bold text-espresso">Cold-Fermented Wild Sourdough</p>
+              <p class="text-xs text-roast/80">Zero preservatives • Single-origin Chikmagalur beans</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== 55+ INTERACTIVE MENU & MATERIALS CATALOG ==================== -->
+  <section id="catalog" class="py-16 sm:py-24 bg-sand/55 border-y border-espresso/10">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <!-- Section Heading -->
+      <div class="text-center max-w-3xl mx-auto space-y-3 mb-12">
+        <span class="text-xs font-bold uppercase tracking-[0.2em] text-terracotta">Complete Bakehouse &amp; Pantry Catalog</span>
+        <h2 class="font-serif text-3xl sm:text-5xl font-bold text-espresso">
+          Explore Our 55 Artisan Materials &amp; Menu Items
+        </h2>
+        <p class="text-roast/85 text-sm sm:text-base">
+          Search by name or ingredient, filter across 5 bakehouse categories, or select dietary preferences. Click any item for Quick View details or add directly to your Order Bag.
+        </p>
+      </div>
+
+      <!-- Search + Dietary Filter Controls -->
+      <div class="bg-white p-4 sm:p-6 rounded-3xl shadow-sm border border-espresso/10 mb-8 space-y-5">
+        <div class="flex flex-col lg:flex-row gap-4 justify-between items-stretch lg:items-center">
+          <!-- Real-Time Keyword Search Bar -->
+          <div class="relative flex-1">
+            <svg class="w-5 h-5 text-roast/50 absolute left-4 top-1/2 -translate-y-1/2" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35M17 11a6 6 0 11-12 0 6 6 0 0112 0z" />
+            </svg>
+            <input
+              id="catalog-search"
+              type="text"
+              placeholder="Search 55 items (e.g., Sourdough, Croissant, Tiramisu, Matcha, Couverture, Kit)..."
+              oninput="applyFilters()"
+              class="w-full pl-12 pr-4 py-3.5 rounded-2xl bg-cream border border-espresso/15 text-sm text-espresso placeholder:text-roast/50 focus:outline-none focus:border-terracotta focus:ring-2 focus:ring-terracotta/20"
+            />
+          </div>
+
+          <!-- Dietary Filter Chips -->
+          <div class="flex flex-wrap items-center gap-2">
+            <span class="text-xs font-semibold uppercase tracking-wider text-roast/70 mr-1">Dietary:</span>
+            <button onclick="setDietaryFilter('all')" data-diet="all" class="diet-pill active-diet px-3.5 py-2 rounded-xl text-xs font-semibold bg-espresso text-cream transition-all cursor-pointer">
+              All
+            </button>
+            <button onclick="setDietaryFilter('Eggless')" data-diet="Eggless" class="diet-pill px-3.5 py-2 rounded-xl text-xs font-semibold bg-cream hover:bg-sand text-espresso border border-espresso/10 transition-all cursor-pointer">
+              100% Eggless
+            </button>
+            <button onclick="setDietaryFilter('Vegan')" data-diet="Vegan" class="diet-pill px-3.5 py-2 rounded-xl text-xs font-semibold bg-cream hover:bg-sand text-espresso border border-espresso/10 transition-all cursor-pointer">
+              Vegan
+            </button>
+            <button onclick="setDietaryFilter('Signature')" data-diet="Signature" class="diet-pill px-3.5 py-2 rounded-xl text-xs font-semibold bg-cream hover:bg-sand text-espresso border border-espresso/10 transition-all cursor-pointer">
+              ★ Bestsellers
+            </button>
+          </div>
+        </div>
+
+        <!-- Category Filter Pills -->
+        <div class="flex items-center gap-2.5 overflow-x-auto no-scrollbar pb-1 border-t border-espresso/10 pt-4">
+          <button onclick="setCategoryFilter('All')" data-cat="All" class="cat-pill active-cat shrink-0 px-4 py-2.5 rounded-xl text-xs sm:text-sm font-semibold bg-terracotta text-white shadow-sm transition-all cursor-pointer">
+            All Categories (55)
+          </button>
+          <button onclick="setCategoryFilter('Artisan Breads')" data-cat="Artisan Breads" class="cat-pill shrink-0 px-4 py-2.5 rounded-xl text-xs sm:text-sm font-semibold bg-cream hover:bg-sand text-espresso border border-espresso/10 transition-all cursor-pointer">
+            Artisan Breads (12)
+          </button>
+          <button onclick="setCategoryFilter('Pastries & Viennoiserie')" data-cat="Pastries & Viennoiserie" class="cat-pill shrink-0 px-4 py-2.5 rounded-xl text-xs sm:text-sm font-semibold bg-cream hover:bg-sand text-espresso border border-espresso/10 transition-all cursor-pointer">
+            Pastries &amp; Viennoiserie (12)
+          </button>
+          <button onclick="setCategoryFilter('Specialty Coffees & Brews')" data-cat="Specialty Coffees & Brews" class="cat-pill shrink-0 px-4 py-2.5 rounded-xl text-xs sm:text-sm font-semibold bg-cream hover:bg-sand text-espresso border border-espresso/10 transition-all cursor-pointer">
+            Specialty Coffees &amp; Brews (11)
+          </button>
+          <button onclick="setCategoryFilter('Custom Cakes & Desserts')" data-cat="Custom Cakes & Desserts" class="cat-pill shrink-0 px-4 py-2.5 rounded-xl text-xs sm:text-sm font-semibold bg-cream hover:bg-sand text-espresso border border-espresso/10 transition-all cursor-pointer">
+            Custom Cakes &amp; Desserts (10)
+          </button>
+          <button onclick="setCategoryFilter('Savory Plates & Baking Kits')" data-cat="Savory Plates & Baking Kits" class="cat-pill shrink-0 px-4 py-2.5 rounded-xl text-xs sm:text-sm font-semibold bg-cream hover:bg-sand text-espresso border border-espresso/10 transition-all cursor-pointer">
+            Savory Plates &amp; Baking Kits (10)
+          </button>
+        </div>
+      </div>
+
+      <!-- Active Filter Count Bar -->
+      <div class="flex items-center justify-between mb-6 text-sm text-roast">
+        <p id="results-counter" class="font-medium">Showing <span class="font-bold text-espresso">55</span> of 55 artisan items</p>
+        <button onclick="resetAllFilters()" class="text-terracotta hover:underline font-semibold text-xs sm:text-sm cursor-pointer">
+          Reset Filters
+        </button>
+      </div>
+
+      <!-- Responsive Product Grid (Populated via JS with all 55 items) -->
+      <div id="catalog-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
+        <!-- Cards injected dynamically -->
+      </div>
+
+      <!-- Empty State if Search has 0 matches -->
+      <div id="empty-catalog-state" class="hidden text-center py-16 bg-white rounded-3xl border border-espresso/10">
+        <p class="font-serif text-2xl font-bold text-espresso">No matching bakehouse items found</p>
+        <p class="text-sm text-roast/80 mt-2">Try clearing your search keyword or switching dietary filters.</p>
+        <button onclick="resetAllFilters()" class="mt-5 px-6 py-3 rounded-xl bg-terracotta text-white text-sm font-semibold cursor-pointer">
+          Show All 55 Items
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== HERITAGE / OUR STORY SECTION ==================== -->
+  <section id="about" class="py-16 sm:py-24">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+        <div class="lg:col-span-5">
+          <div class="relative rounded-3xl overflow-hidden shadow-xl aspect-[4/3] bg-sand">
+            <img
+              src="https://images.unsplash.com/photo-1554118811-1e0d58224f24?auto=format&fit=crop&w=900&q=80"
+              alt="Cozy interior of The Oven & Bean Café in Dehradun"
+              onerror="handleImgError(this, 'The Oven & Bean Dehradun')"
+              class="w-full h-full object-cover"
+            />
+          </div>
+        </div>
+        <div class="lg:col-span-7 space-y-5">
+          <span class="text-xs font-bold uppercase tracking-[0.2em] text-terracotta">Our Heritage &amp; Craft</span>
+          <h2 class="font-serif text-3xl sm:text-4xl font-bold text-espresso leading-tight">
+            Rooted in the Foothills of Mussoorie, Baked with Old-World Patience.
+          </h2>
+          <p class="text-roast/90 leading-relaxed">
+            Founded on leafy Saharanpur Road, <strong>The Oven &amp; Bean</strong> began with a single stone-deck hearth oven, a 21-year-old wild sourdough starter named <em>"Doon Mother"</em>, and single-estate Chikmagalur Arabica beans roasted in small batches.
+          </p>
+          <p class="text-roast/90 leading-relaxed">
+            Whether you are stopping by for a morning cortado, ordering a custom multi-tiered celebration cake, or picking up stone-milled flours and live sourdough starters for your home kitchen, every item is crafted from scratch daily.
+          </p>
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 pt-3">
+            <div class="p-4 rounded-2xl bg-white border border-espresso/10 shadow-xs">
+              <p class="font-serif font-bold text-lg text-espresso">36-Hour Cold Ferment</p>
+              <p class="text-xs text-roast/80 mt-1">Deep flavor, digestible wild-yeast crumb, and blistered crusts.</p>
+            </div>
+            <div class="p-4 rounded-2xl bg-white border border-espresso/10 shadow-xs">
+              <p class="font-serif font-bold text-lg text-sage">Single-Origin Beans</p>
+              <p class="text-xs text-roast/80 mt-1">Ethically sourced Chikmagalur AA Arabica roasted weekly.</p>
+            </div>
+            <div class="p-4 rounded-2xl bg-white border border-espresso/10 shadow-xs">
+              <p class="font-serif font-bold text-lg text-terracotta">Himalayan Ingredients</p>
+              <p class="text-xs text-roast/80 mt-1">Local organic millets, Kashmir walnuts, and mountain honey.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== CUSTOMER TESTIMONIALS SECTION ==================== -->
+  <section id="reviews" class="py-16 sm:py-24 bg-espresso text-cream">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center max-w-2xl mx-auto mb-12 space-y-3">
+        <span class="text-xs font-bold uppercase tracking-[0.2em] text-terracotta">4.9 ★ Rated on Google</span>
+        <h2 class="font-serif text-3xl sm:text-4xl font-bold text-white">Loved by Dehradun’s Coffee &amp; Bread Lovers</h2>
+        <p class="text-sm text-cream/75">Verified stories from our regulars across Saharanpur Road, Vasant Vihar, and Jakhan.</p>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+        <!-- Review 1 -->
+        <div class="p-7 rounded-3xl bg-white/5 border border-white/10 flex flex-col justify-between space-y-4">
+          <div>
+            <div class="flex items-center justify-between mb-3">
+              <span class="text-terracotta text-base font-bold">★★★★★</span>
+              <span class="text-xs text-cream/60">Google Local Guide</span>
+            </div>
+            <p class="text-sm text-cream/90 leading-relaxed italic">
+              "Hands down the best country sourdough and almond croissants in Uttarakhand. Their 70% Belgian Dark Chocolate Truffle Cake made my daughter's birthday unforgettable!"
+            </p>
+          </div>
+          <div class="pt-3 border-t border-white/10">
+            <p class="font-serif font-bold text-white">Ananya Rawat</p>
+            <p class="text-xs text-cream/60">Vasant Vihar, Dehradun</p>
+          </div>
+        </div>
+
+        <!-- Review 2 -->
+        <div class="p-7 rounded-3xl bg-white/5 border border-white/10 flex flex-col justify-between space-y-4">
+          <div>
+            <div class="flex items-center justify-between mb-3">
+              <span class="text-terracotta text-base font-bold">★★★★★</span>
+              <span class="text-xs text-cream/60">Verified Regular</span>
+            </div>
+            <p class="text-sm text-cream/90 leading-relaxed italic">
+              "Love that I can grab a Spanish Cortado in the garden courtyard and also pick up stone-milled bread flour and live 'Doon Mother' sourdough starter for weekend baking."
+            </p>
+          </div>
+          <div class="pt-3 border-t border-white/10">
+            <p class="font-serif font-bold text-white">Kavya Negi</p>
+            <p class="text-xs text-cream/60">Saharanpur Road, Dehradun</p>
+          </div>
+        </div>
+
+        <!-- Review 3 -->
+        <div class="p-7 rounded-3xl bg-white/5 border border-white/10 flex flex-col justify-between space-y-4">
+          <div>
+            <div class="flex items-center justify-between mb-3">
+              <span class="text-terracotta text-base font-bold">★★★★★</span>
+              <span class="text-xs text-cream/60">Verified Customer</span>
+            </div>
+            <p class="text-sm text-cream/90 leading-relaxed italic">
+              "Finding authentic 100% eggless viennoiserie and San Sebastian cheesecake of this caliber in Dehradun is a blessing. Warm staff, cozy ambiance, and zero preservatives."
+            </p>
+          </div>
+          <div class="pt-3 border-t border-white/10">
+            <p class="font-serif font-bold text-white">Er. Nandani</p>
+            <p class="text-xs text-cream/60">Doiwala, Dehradun</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== DUAL-MODE RESERVATION & CUSTOM CAKE INQUIRY ==================== -->
+  <section id="reservations" class="py-16 sm:py-24">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
+        <!-- Left Info -->
+        <div class="lg:col-span-5 space-y-5">
+          <span class="text-xs font-bold uppercase tracking-[0.2em] text-terracotta">Hospitality &amp; Celebrations</span>
+          <h2 class="font-serif text-3xl sm:text-4xl font-bold text-espresso leading-tight">
+            Reserve a Café Table or Order a Custom Cake.
+          </h2>
+          <p class="text-roast/85 text-sm sm:text-base leading-relaxed">
+            Planning a relaxed morning brunch in our sunlit courtyard or commissioning a custom eggless celebration cake in Dehradun? Submit your request and our hospitality team will confirm within 30 minutes.
+          </p>
+          <div class="p-5 rounded-2xl bg-sand border border-espresso/10 space-y-2">
+            <p class="text-xs font-bold uppercase tracking-wider text-espresso">Direct Concierge Desk</p>
+            <p class="text-sm text-roast">Call / WhatsApp: <strong class="text-espresso">+91 8957812308</strong></p>
+            <p class="text-xs text-roast/75">Same-day custom cake orders accepted until 2:00 PM IST.</p>
+          </div>
+        </div>
+
+        <!-- Right Interactive Form Card -->
+        <div class="lg:col-span-7 bg-white p-6 sm:p-10 rounded-3xl shadow-xl border border-espresso/10">
+          <!-- Mode Switcher Tabs -->
+          <div class="grid grid-cols-2 gap-2 p-1.5 rounded-2xl bg-cream border border-espresso/10 mb-8">
+            <button
+              id="tab-btn-table"
+              type="button"
+              onclick="selectBookingTab('table')"
+              class="py-3 px-4 rounded-xl text-xs sm:text-sm font-bold bg-espresso text-cream transition-all cursor-pointer"
+            >
+              Reserve a Café Table
+            </button>
+            <button
+              id="tab-btn-cake"
+              type="button"
+              onclick="selectBookingTab('cake')"
+              class="py-3 px-4 rounded-xl text-xs sm:text-sm font-bold text-espresso hover:bg-sand transition-all cursor-pointer"
+            >
+              Order a Custom Cake
+            </button>
+          </div>
+
+          <form id="booking-form" onsubmit="handleBookingSubmit(event)" class="space-y-5">
+            <input type="hidden" id="booking-type" value="table" />
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <div>
+                <label class="block text-xs font-bold uppercase tracking-wider text-roast mb-2">Full Name *</label>
+                <input
+                  type="text"
+                  id="guest-name"
+                  required
+                  placeholder="e.g., Aarav Sharma"
+                  class="w-full px-4 py-3 rounded-xl bg-cream border border-espresso/15 text-sm focus:outline-none focus:border-terracotta"
+                />
+              </div>
+              <div>
+                <label class="block text-xs font-bold uppercase tracking-wider text-roast mb-2">Phone / WhatsApp *</label>
+                <input
+                  type="tel"
+                  id="guest-phone"
+                  required
+                  placeholder="+91 89578 12308"
+                  class="w-full px-4 py-3 rounded-xl bg-cream border border-espresso/15 text-sm focus:outline-none focus:border-terracotta"
+                />
+              </div>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+              <div>
+                <label class="block text-xs font-bold uppercase tracking-wider text-roast mb-2">Preferred Date *</label>
+                <input
+                  type="date"
+                  id="booking-date"
+                  required
+                  class="w-full px-4 py-3 rounded-xl bg-cream border border-espresso/15 text-sm focus:outline-none focus:border-terracotta"
+                />
+              </div>
+              <div>
+                <label id="size-label" class="block text-xs font-bold uppercase tracking-wider text-roast mb-2">Party Size</label>
+                <select
+                  id="booking-size"
+                  class="w-full px-4 py-3 rounded-xl bg-cream border border-espresso/15 text-sm focus:outline-none focus:border-terracotta"
+                >
+                  <option value="2 Guests">2 Guests (Cozy Table)</option>
+                  <option value="4 Guests">4 Guests (Garden Courtyard)</option>
+                  <option value="6+ Guests">6+ Guests (Family Booth)</option>
+                </select>
+              </div>
+              <div>
+                <label class="block text-xs font-bold uppercase tracking-wider text-roast mb-2">Preferred Time</label>
+                <select
+                  id="booking-time"
+                  class="w-full px-4 py-3 rounded-xl bg-cream border border-espresso/15 text-sm focus:outline-none focus:border-terracotta"
+                >
+                  <option>08:30 AM (Morning Bake)</option>
+                  <option>11:30 AM (Brunch)</option>
+                  <option>04:30 PM (Evening Coffee)</option>
+                  <option>08:00 PM (Dinner &amp; Dessert)</option>
+                </select>
+              </div>
+            </div>
+
+            <div>
+              <label class="block text-xs font-bold uppercase tracking-wider text-roast mb-2">Special Notes / Flavor &amp; Dietary Preference</label>
+              <textarea
+                id="booking-notes"
+                rows="3"
+                placeholder="Tell us about eggless requirements, cake inscription, allergies, or outdoor garden seating..."
+                class="w-full px-4 py-3 rounded-xl bg-cream border border-espresso/15 text-sm focus:outline-none focus:border-terracotta"
+              ></textarea>
+            </div>
+
+            <button
+              type="submit"
+              id="booking-submit-btn"
+              class="w-full py-4 rounded-2xl bg-terracotta hover:bg-terracottaDark text-white font-bold text-sm sm:text-base shadow-lg shadow-terracotta/25 transition-all cursor-pointer"
+            >
+              Confirm Table Reservation
+            </button>
+            <p id="booking-status" class="text-sm text-roast" role="status" aria-live="polite"></p>
+          </form>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div
+    id="booking-confirmation-modal"
+    class="fixed inset-0 z-[60] hidden items-center justify-center bg-black/60 p-4"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="booking-confirmation-title"
+    onclick="closeBookingConfirmation(event)"
+  >
+    <article class="w-full max-w-lg max-h-[90vh] overflow-y-auto rounded-3xl bg-white p-6 text-espresso shadow-2xl sm:p-8" onclick="event.stopPropagation()">
+      <div class="mb-6 flex items-start justify-between gap-4">
+        <div>
+          <p class="text-xs font-bold uppercase tracking-[0.2em] text-terracotta">Request received</p>
+          <h2 id="booking-confirmation-title" class="mt-1 font-serif text-2xl font-bold">Your confirmation summary</h2>
+        </div>
+        <button id="close-booking-confirmation" type="button" onclick="closeBookingConfirmation()" class="rounded-xl bg-cream px-3 py-2 text-sm font-bold hover:bg-sand" aria-label="Close confirmation">✕</button>
+      </div>
+      <div class="mb-5 rounded-2xl border border-terracotta/25 bg-cream p-4 text-center">
+        <p class="text-xs font-semibold uppercase tracking-wider text-roast">Your reference token</p>
+        <p id="confirmation-token" class="mt-1 font-mono text-2xl font-bold tracking-[0.15em] text-terracotta"></p>
+        <p class="mt-2 text-xs text-roast">Keep this token and share it with the café when asking about your request.</p>
+      </div>
+      <dl class="space-y-3 text-sm">
+        <div class="flex justify-between gap-4 border-b border-espresso/10 pb-2"><dt class="text-roast">Request</dt><dd id="confirmation-type" class="text-right font-semibold"></dd></div>
+        <div class="flex justify-between gap-4 border-b border-espresso/10 pb-2"><dt class="text-roast">Name</dt><dd id="confirmation-name" class="text-right font-semibold"></dd></div>
+        <div class="flex justify-between gap-4 border-b border-espresso/10 pb-2"><dt class="text-roast">Phone</dt><dd id="confirmation-phone" class="text-right font-semibold"></dd></div>
+        <div class="flex justify-between gap-4 border-b border-espresso/10 pb-2"><dt class="text-roast">Date</dt><dd id="confirmation-date" class="text-right font-semibold"></dd></div>
+        <div class="flex justify-between gap-4 border-b border-espresso/10 pb-2"><dt id="confirmation-size-label" class="text-roast">Party size</dt><dd id="confirmation-size" class="text-right font-semibold"></dd></div>
+        <div class="flex justify-between gap-4 border-b border-espresso/10 pb-2"><dt class="text-roast">Preferred time</dt><dd id="confirmation-time" class="text-right font-semibold"></dd></div>
+        <div class="border-b border-espresso/10 pb-2"><dt class="mb-1 text-roast">Notes</dt><dd id="confirmation-notes" class="whitespace-pre-wrap font-semibold"></dd></div>
+      </dl>
+      <p class="mt-5 rounded-xl bg-sand p-3 text-sm font-semibold text-roast">Status: Pending — the café must contact you to confirm.</p>
+      <div class="mt-6 flex flex-col gap-3 sm:flex-row" data-print-hide>
+        <button type="button" onclick="window.print()" class="flex-1 rounded-xl bg-espresso px-4 py-3 text-sm font-bold text-white hover:bg-roast">Print summary</button>
+        <button type="button" onclick="closeBookingConfirmation()" class="flex-1 rounded-xl bg-terracotta px-4 py-3 text-sm font-bold text-white hover:bg-terracottaDark">Done</button>
+      </div>
+    </article>
+  </div>
+
+  <!-- ==================== LOCATION, HOURS & FOOTER ==================== -->
+  <footer id="visit" class="bg-espresso text-cream pt-16 pb-10 border-t border-white/10">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-10 pb-12 border-b border-white/10">
+        <!-- Brand Info -->
+        <div class="lg:col-span-4 space-y-4">
+          <h3 class="font-serif text-2xl font-bold text-white">The Oven &amp; Bean</h3>
+          <p class="text-sm text-cream/75 leading-relaxed">
+            Artisan Sourdough Bakehouse, Specialty Coffee Roastery &amp; Home-Baking Pantry on Saharanpur Road, Dehradun.
+          </p>
+          <div class="flex flex-wrap items-center gap-2.5 pt-2">
+            <a
+              href="https://wa.me/918957812308"
+              target="_blank"
+              rel="noopener noreferrer"
+              data-track="whatsapp_click"
+              class="px-4 py-2 rounded-xl bg-sage hover:opacity-90 text-white text-xs font-semibold transition-all"
+            >
+              WhatsApp Order
+            </a>
+            <a
+              href="tel:+918957812308"
+              data-track="phone_click"
+              class="px-4 py-2 rounded-xl bg-white/10 hover:bg-terracotta text-xs font-semibold transition-colors"
+            >
+              Call +91 89578 12308
+            </a>
+          </div>
+        </div>
+
+        <!-- Opening Hours -->
+        <div class="lg:col-span-4 space-y-3">
+          <h4 class="font-serif text-lg font-bold text-white">Bakehouse &amp; Café Hours</h4>
+          <ul class="space-y-2 text-sm text-cream/80">
+            <li class="flex justify-between border-b border-white/10 pb-1.5">
+              <span>Monday – Sunday</span>
+              <span class="font-semibold text-white">7:00 AM – 10:30 PM</span>
+            </li>
+            <li class="flex justify-between border-b border-white/10 pb-1.5">
+              <span>Morning Sourdough Pull</span>
+              <span class="font-semibold text-terracotta">7:00 AM &amp; 4:00 PM</span>
+            </li>
+            <li class="text-xs text-cream/65 pt-1">
+              * Local delivery available across Saharanpur Road, Jakhan, Vasant Vihar &amp; Dalanwala.
+            </li>
+          </ul>
+        </div>
+
+        <!-- Location & Interactive Map Card -->
+        <div class="lg:col-span-4 space-y-3">
+          <h4 class="font-serif text-lg font-bold text-white">Visit Us in Dehradun</h4>
+          <p class="text-sm text-cream/80">
+            142/4 Saharanpur Road Near Sabji Mandi Bakehouse ,<br />
+            Dehradun, Uttarakhand 248001, India
+          </p>
+          <div class="rounded-2xl overflow-hidden border border-white/15 h-32 bg-roast relative">
+            <iframe
+              title="The Oven & Bean Dehradun Location"
+              src="https://www.openstreetmap.org/export/embed.html?bbox=78.0550%2C30.3500%2C78.0800%2C30.3700&amp;layer=mapnik"
+              class="w-full h-full border-0 opacity-90"
+              loading="lazy"
+            ></iframe>
+          </div>
+        </div>
+      </div>
+
+      <div class="pt-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-cream/60">
+        <p>© 2026 The Oven &amp; Bean Bakery &amp; Café, Dehradun. All rights reserved.</p>
+        <p>Freshly Baked Daily • 100% Eggless &amp; Vegan Selections Available</p>
+      </div>
+      <p class="mt-4 text-center text-xs text-cream/55">Demo concept. Business details and customer reviews are illustrative and must be verified before use.</p>
+    </div>
+  </footer>
+
+  <!-- ==================== ITEM QUICK VIEW DETAIL MODAL ==================== -->
+  <div id="quick-view-modal" class="fixed inset-0 bg-black/60 backdrop-blur-xs z-50 hidden items-center justify-center p-4" onclick="closeQuickView(event)">
+    <div class="bg-white text-espresso w-full max-w-2xl rounded-3xl shadow-2xl overflow-hidden border border-espresso/10" onclick="event.stopPropagation()">
+      <div id="quick-view-content">
+        <!-- Populated dynamically -->
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== SLIDE-OVER SHOPPING / ORDER INQUIRY DRAWER ==================== -->
+  <div id="cart-drawer-backdrop" onclick="toggleCartDrawer(false)" class="fixed inset-0 bg-black/50 backdrop-blur-xs z-50 hidden transition-opacity"></div>
+  <aside id="cart-drawer" class="fixed top-0 right-0 h-full w-full max-w-md bg-cream text-espresso z-50 shadow-2xl transform translate-x-full transition-transform duration-300 flex flex-col">
+    <div class="p-6 border-b border-espresso/10 flex items-center justify-between bg-white">
+      <div>
+        <h3 class="font-serif text-2xl font-bold text-espresso">Your Order Bag</h3>
+        <p class="text-xs text-roast/75">Saharanpur Road Near Sabji Mandi Bakehouse • Freshly Packed</p>
+      </div>
+      <button onclick="toggleCartDrawer(false)" class="p-2 rounded-xl bg-cream hover:bg-sand text-espresso cursor-pointer" aria-label="Close Order Bag">
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+        </svg>
+      </button>
+    </div>
+
+    <!-- Pickup / Delivery Fulfillment Toggle -->
+    <div class="px-6 pt-4">
+      <div class="grid grid-cols-2 gap-2 p-1 rounded-xl bg-sand border border-espresso/10">
+        <button
+          id="fulfill-pickup"
+          type="button"
+          onclick="setFulfillmentMode('pickup')"
+          class="py-2 px-3 rounded-lg text-xs font-bold bg-espresso text-cream transition-all cursor-pointer"
+        >
+          Café Pickup (Free)
+        </button>
+        <button
+          id="fulfill-delivery"
+          type="button"
+          onclick="setFulfillmentMode('delivery')"
+          class="py-2 px-3 rounded-lg text-xs font-bold text-espresso hover:bg-cream transition-all cursor-pointer"
+        >
+          Dehradun Delivery
+        </button>
+      </div>
+    </div>
+
+    <div id="cart-items-container" class="min-h-0 flex-1 overflow-y-auto p-6 space-y-4">
+      <!-- Cart items injected dynamically -->
+    </div>
+
+    <form id="order-form" onsubmit="checkoutOrder(event)" class="max-h-[55vh] overflow-y-auto p-6 bg-white border-t border-espresso/10 space-y-3">
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+        <input id="order-name" name="name" type="text" required maxlength="100" autocomplete="name" placeholder="Your name *" aria-label="Your name" class="w-full min-w-0 px-3 py-2.5 rounded-xl bg-cream border border-espresso/15 text-sm focus:outline-none focus:border-terracotta" />
+        <input id="order-phone" name="phone" type="tel" required maxlength="30" autocomplete="tel" placeholder="Phone / WhatsApp *" aria-label="Phone or WhatsApp number" class="w-full min-w-0 px-3 py-2.5 rounded-xl bg-cream border border-espresso/15 text-sm focus:outline-none focus:border-terracotta" />
+      </div>
+      <div id="delivery-address-field" class="hidden">
+        <textarea id="order-address" name="address" maxlength="300" autocomplete="street-address" rows="2" placeholder="Delivery address *" aria-label="Delivery address" class="w-full px-3 py-2.5 rounded-xl bg-cream border border-espresso/15 text-sm focus:outline-none focus:border-terracotta"></textarea>
+      </div>
+      <div class="flex items-center justify-between text-sm">
+        <span class="text-roast">Subtotal</span>
+        <span id="cart-subtotal" class="font-bold text-espresso">₹0</span>
+      </div>
+      <div class="flex items-center justify-between text-xs text-roast/75">
+        <span>GST (5%)</span>
+        <span id="cart-tax">₹0</span>
+      </div>
+      <div id="delivery-fee-row" class="hidden flex items-center justify-between text-xs text-roast/75">
+        <span>Local Dehradun Delivery</span>
+        <span id="cart-delivery">₹40</span>
+      </div>
+      <div class="flex items-center justify-between text-lg font-bold border-t border-espresso/10 pt-3">
+        <span>Total Payable</span>
+        <span id="cart-total" class="text-terracotta">₹0</span>
+      </div>
+      <button
+        id="order-submit-btn"
+        type="submit"
+        class="w-full py-3.5 rounded-2xl bg-terracotta hover:bg-terracottaDark text-white font-bold text-sm shadow-md transition-all cursor-pointer"
+      >
+        Save Order Inquiry
+      </button>
+      <p id="order-status" class="text-xs text-roast" role="status" aria-live="polite"></p>
+    </form>
+  </aside>
+
+  <!-- ==================== TOAST NOTIFICATION CONTAINER ==================== -->
+  <div id="toast-container" class="fixed bottom-5 right-5 z-50 flex flex-col gap-2 max-w-sm w-full pointer-events-none px-4 sm:px-0"></div>
+
+  <!-- ==================== JAVASCRIPT APPLICATION LOGIC & 55 MATERIALS DATABASE ==================== -->
+  <script>
+    /**
+     * THE OVEN & BEAN BAKERY & CAFÉ — DEHRADUN
+     * Complete 55-Item Catalog & Interactive Storefront Logic
+     */
+
+    // Clean inline SVG data-URI fallback handler if any external photo is unavailable
+    function handleImgError(imgEl, label) {
+      imgEl.onerror = null;
+      const safeLabel = (label || 'The Oven & Bean').replace(/[<>&'"]/g, '');
+      const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="600" height="450" viewBox="0 0 600 450">
+        <rect width="600" height="450" fill="#F1E9DD"/>
+        <circle cx="300" cy="195" r="46" fill="#C66B3D" fill-opacity="0.18"/>
+        <path d="M276 205c0-16 11-28 24-28s24 12 24 28H276z" fill="#C66B3D"/>
+        <text x="300" y="275" font-family="Georgia, serif" font-size="22" font-weight="bold" fill="#231712" text-anchor="middle">${safeLabel}</text>
+        <text x="300" y="302" font-family="sans-serif" font-size="13" fill="#433027" text-anchor="middle">The Oven &amp; Bean • Dehradun</text>
+      </svg>`;
+      imgEl.src = 'data:image/svg+xml;charset=UTF-8,' + encodeURIComponent(svg);
+    }
+
+    // Curated Unsplash bakery & café photography
+    const IMG = {
+      sourdough: 'https://images.unsplash.com/photo-1509440159596-0249088772ff?auto=format&fit=crop&w=700&q=80',
+      baguette: 'https://images.unsplash.com/photo-1549931319-a545dcf3bc73?auto=format&fit=crop&w=700&q=80',
+      focaccia: 'https://images.unsplash.com/photo-1573140247632-f8fd74997d5c?auto=format&fit=crop&w=700&q=80',
+      brioche: 'https://images.unsplash.com/photo-1586444248902-2f64eddc13df?auto=format&fit=crop&w=700&q=80',
+      multigrain: 'https://images.unsplash.com/photo-1598373182133-52452f7691ef?auto=format&fit=crop&w=700&q=80',
+      croissant: 'https://images.unsplash.com/photo-1555507036-ab1f4038808a?auto=format&fit=crop&w=700&q=80',
+      painChoc: 'https://images.unsplash.com/photo-1530610476181-d83430b64dcd?auto=format&fit=crop&w=700&q=80',
+      danish: 'https://images.unsplash.com/photo-1509365465985-25d11c17e812?auto=format&fit=crop&w=700&q=80',
+      cinnamonRoll: 'https://images.unsplash.com/photo-1509365390695-33aee754301f?auto=format&fit=crop&w=700&q=80',
+      tart: 'https://images.unsplash.com/photo-1519915028121-7d3463d20b13?auto=format&fit=crop&w=700&q=80',
+      espresso: 'https://images.unsplash.com/photo-1510591509098-f4fdc6d0ff04?auto=format&fit=crop&w=700&q=80',
+      latte: 'https://images.unsplash.com/photo-1511920170033-f8396924c348?auto=format&fit=crop&w=700&q=80',
+      coldBrew: 'https://images.unsplash.com/photo-1517701550927-30cf4ba1dba5?auto=format&fit=crop&w=700&q=80',
+      matcha: 'https://images.unsplash.com/photo-1515823064-d6e0c04616a7?auto=format&fit=crop&w=700&q=80',
+      hotChoc: 'https://images.unsplash.com/photo-1542990253-0d0f5be5f0ed?auto=format&fit=crop&w=700&q=80',
+      chocCake: 'https://images.unsplash.com/photo-1578985545062-69928b1d9587?auto=format&fit=crop&w=700&q=80',
+      cheesecake: 'https://images.unsplash.com/photo-1533134242443-d4fd215305ad?auto=format&fit=crop&w=700&q=80',
+      tiramisu: 'https://images.unsplash.com/photo-1571877227200-a0d98ea607e9?auto=format&fit=crop&w=700&q=80',
+      redVelvet: 'https://images.unsplash.com/photo-1586788680434-30d324b2d46f?auto=format&fit=crop&w=700&q=80',
+      carrotCake: 'https://images.unsplash.com/photo-1621303837174-89787a7d4729?auto=format&fit=crop&w=700&q=80',
+      avoToast: 'https://images.unsplash.com/photo-1525351484163-7529414344d8?auto=format&fit=crop&w=700&q=80',
+      sandwich: 'https://images.unsplash.com/photo-1528735602780-2552fd46c7af?auto=format&fit=crop&w=700&q=80',
+      quiche: 'https://images.unsplash.com/photo-1608039755401-742074f0548d?auto=format&fit=crop&w=700&q=80',
+      flourKit: 'https://images.unsplash.com/photo-1509440159596-0249088772ff?auto=format&fit=crop&w=700&q=80',
+      beansBag: 'https://images.unsplash.com/photo-1559056199-641a0ac8b55e?auto=format&fit=crop&w=700&q=80'
+    };
+
+    // Complete 55-Item Catalog across 5 Categories (12 + 12 + 11 + 10 + 10 = 55)
+    const CATALOG_ITEMS = [
+      // --- 1. ARTISAN BREADS (12 Items) ---
+      { id: 1, name: 'Classic Dehradun Country Sourdough', category: 'Artisan Breads', price: 240, weight: '750g Loaf', tags: ['Vegan', 'Eggless', 'Signature'], img: IMG.sourdough, desc: '36-hour cold-fermented wild yeast boule with a blistered crust and tangy, open crumb.' },
+      { id: 2, name: 'Rosemary & Roasted Garlic Focaccia', category: 'Artisan Breads', price: 220, weight: '500g Slab', tags: ['Vegan', 'Eggless', 'Signature'], img: IMG.focaccia, desc: 'Extra-virgin olive oil sheet bread dimpled with Himalayan sea salt, confit garlic, and fresh rosemary.' },
+      { id: 3, name: 'Traditional French Stone-Deck Baguette', category: 'Artisan Breads', price: 140, weight: '320g Stick', tags: ['Vegan', 'Eggless'], img: IMG.baguette, desc: 'Crisp golden crust with a creamy, airy interior made from unbleached T65 French-style wheat flour.' },
+      { id: 4, name: 'Himalayan 7-Seed Multigrain Loaf', category: 'Artisan Breads', price: 210, weight: '650g Loaf', tags: ['Vegan', 'Eggless'], img: IMG.multigrain, desc: 'Packed with roasted flax, sunflower, pumpkin, sesame, oats, and organic Uttarakhand finger millet.' },
+      { id: 5, name: 'Cultured Butter Brioche Pullman Loaf', category: 'Artisan Breads', price: 280, weight: '550g Loaf', tags: ['Signature'], img: IMG.brioche, desc: 'Rich, pillowy French brioche enriched with farm-fresh eggs and 82% butterfat cultured butter.' },
+      { id: 6, name: 'Kalamata Olive & Sun-Dried Tomato Ciabatta', category: 'Artisan Breads', price: 230, weight: '450g Loaf', tags: ['Vegan', 'Eggless'], img: IMG.focaccia, desc: 'High-hydration Italian slipper bread studded with briny Kalamata olives and sweet sun-dried tomatoes.' },
+      { id: 7, name: 'Caramelized Walnut & Fig Levain', category: 'Artisan Breads', price: 310, weight: '700g Loaf', tags: ['Vegan', 'Eggless', 'Signature'], img: IMG.sourdough, desc: 'Whole-wheat sourdough loaded with toasted Kashmir walnuts and plump black mission figs.' },
+      { id: 8, name: 'Dark German Rye & Caraway Pumpernickel', category: 'Artisan Breads', price: 250, weight: '600g Loaf', tags: ['Vegan', 'Eggless'], img: IMG.multigrain, desc: 'Dense, aromatic dark rye loaf infused with toasted caraway seeds and blackstrap molasses.' },
+      { id: 9, name: 'Jalapeño & Aged Cheddar Sourdough', category: 'Artisan Breads', price: 295, weight: '700g Loaf', tags: ['Eggless', 'Signature'], img: IMG.sourdough, desc: 'Savory sourdough folded with sharp aged cheddar cubes and pickled green jalapeños.' },
+      { id: 10, name: 'Japanese Hokkaido Shokupan Milk Bread', category: 'Artisan Breads', price: 195, weight: '500g Loaf', tags: ['Eggless'], img: IMG.brioche, desc: 'Feather-soft, cloud-like tangzhong milk loaf ideal for thick café toast and gourmet sandwiches.' },
+      { id: 11, name: 'Za’atar & Sesame Artisanal Bagel Pack (4 pcs)', category: 'Artisan Breads', price: 220, weight: '4 x 120g', tags: ['Vegan', 'Eggless'], img: IMG.baguette, desc: 'Kettle-boiled and stone-baked chewy bagels coated in roasted white sesame and Lebanese za’atar.' },
+      { id: 12, name: 'Gluten-Free Buckwheat & Chia Boule', category: 'Artisan Breads', price: 290, weight: '550g Loaf', tags: ['Vegan', 'Eggless'], img: IMG.multigrain, desc: 'Crafted with Himalayan kuttu (buckwheat), sorghum, and hydrated chia seeds in a dedicated zone.' },
+
+      // --- 2. PASTRIES & VIENNOISERIE (12 Items) ---
+      { id: 13, name: '27-Layer French Cultured Butter Croissant', category: 'Pastries & Viennoiserie', price: 145, weight: '95g', tags: ['Eggless', 'Signature'], img: IMG.croissant, desc: 'Honeycomb-structured, shatteringly flaky croissant laminated over three days with pure butter.' },
+      { id: 14, name: '70% Belgian Dark Chocolate Pain au Chocolat', category: 'Pastries & Viennoiserie', price: 175, weight: '110g', tags: ['Eggless', 'Signature'], img: IMG.painChoc, desc: 'Crisp laminated pastry wrapped around two batons of single-origin 70% dark chocolate.' },
+      { id: 15, name: 'Twice-Baked Almond Frangipane Croissant', category: 'Pastries & Viennoiserie', price: 210, weight: '145g', tags: ['Signature'], img: IMG.croissant, desc: 'Soaked in orange-blossom syrup, filled with rich roasted almond cream, and topped with toasted flakes.' },
+      { id: 16, name: 'Mussoorie Blueberry & Mascarpone Danish', category: 'Pastries & Viennoiserie', price: 185, weight: '120g', tags: ['Eggless'], img: IMG.danish, desc: 'Flaky brioche-feuilletée crown filled with vanilla bean mascarpone and stewed mountain blueberries.' },
+      { id: 17, name: 'Brown Butter & Ceylon Cinnamon Brioche Roll', category: 'Pastries & Viennoiserie', price: 165, weight: '135g', tags: ['Eggless', 'Signature'], img: IMG.cinnamonRoll, desc: 'Soft swirled roll layered with nutty brown butter, aromatic Ceylon cinnamon, and cream cheese glaze.' },
+      { id: 18, name: 'Iranian Pistachio & Rosewater Cruffin', category: 'Pastries & Viennoiserie', price: 215, weight: '130g', tags: ['Eggless', 'Signature'], img: IMG.croissant, desc: 'Croissant-muffin hybrid piped with roasted pistachio praline pastry cream and dried rose petals.' },
+      { id: 19, name: 'Caramelized Breton Kouign-Amann', category: 'Pastries & Viennoiserie', price: 170, weight: '105g', tags: ['Eggless'], img: IMG.danish, desc: 'Crisp caramelized sugar-crusted Breton butter cake with tender, flaky layers inside.' },
+      { id: 20, name: 'Madagascar Vanilla Bean Mille-Feuille', category: 'Pastries & Viennoiserie', price: 230, weight: '140g', tags: ['Eggless'], img: IMG.tart, desc: 'Three crisp caramelized puff pastry sheets layered with silky Madagascar vanilla diplomat cream.' },
+      { id: 21, name: 'Salted Caramel & Roasted Hazelnut Éclair', category: 'Pastries & Viennoiserie', price: 195, weight: '115g', tags: ['Signature'], img: IMG.painChoc, desc: 'Choux pastry filled with Piedmont hazelnut mousseline and glazed in fleur de sel caramel.' },
+      { id: 22, name: 'Portuguese Pastéis de Nata (2 pcs)', category: 'Pastries & Viennoiserie', price: 180, weight: '2 x 75g', tags: [], img: IMG.tart, desc: 'Blistered puff pastry tartlets filled with cinnamon-kissed caramelized egg custard.' },
+      { id: 23, name: 'Vegan Dark Chocolate & Sea Salt Babka Knot', category: 'Pastries & Viennoiserie', price: 175, weight: '125g', tags: ['Vegan', 'Eggless'], img: IMG.cinnamonRoll, desc: 'Hand-braided olive oil dough swirled with dark cocoa fudge and flaky Maldon sea salt.' },
+      { id: 24, name: 'Spiced Himalayan Apple & Oat Galette', category: 'Pastries & Viennoiserie', price: 190, weight: '150g', tags: ['Vegan', 'Eggless'], img: IMG.tart, desc: 'Rustic free-form whole-wheat tart baked with honeycrisp apples, nutmeg, and toasted oat crumble.' },
+
+      // --- 3. SPECIALTY COFFEES & BREWS (11 Items) ---
+      { id: 25, name: 'Signature House Blend Double Espresso', category: 'Specialty Coffees & Brews', price: 130, weight: '60ml', tags: ['Vegan', 'Eggless'], img: IMG.espresso, desc: '100% Chikmagalur AA washed & natural Arabica with tasting notes of dark cocoa and toasted hazelnut.' },
+      { id: 26, name: 'Velvet Microfoam Flat White', category: 'Specialty Coffees & Brews', price: 185, weight: '220ml', tags: ['Eggless', 'Signature'], img: IMG.latte, desc: 'Double ristretto pulled over silky steamed farm milk for a bold, balanced coffee-forward cup.' },
+      { id: 27, name: 'Spanish Condensed Milk Cortado', category: 'Specialty Coffees & Brews', price: 190, weight: '160ml', tags: ['Eggless', 'Signature'], img: IMG.latte, desc: 'Equal parts rich espresso and lightly sweetened velvety milk served in a classic Gibraltar glass.' },
+      { id: 28, name: '18-Hour Kyoto Slow-Drip Cold Brew', category: 'Specialty Coffees & Brews', price: 210, weight: '300ml', tags: ['Vegan', 'Eggless', 'Signature'], img: IMG.coldBrew, desc: 'Single-origin Baba Budangiri beans steeped in cold mountain water for 18 hours; smooth and zero bitterness.' },
+      { id: 29, name: 'Spiced Jaggery & Cinnamon Café Latte', category: 'Specialty Coffees & Brews', price: 215, weight: '280ml', tags: ['Eggless'], img: IMG.latte, desc: 'Espresso infused with organic Uttarakhand gur (jaggery) reduction and warm Ceylon cinnamon.' },
+      { id: 30, name: 'Ethically Sourced Ethiopian V60 Pour-Over', category: 'Specialty Coffees & Brews', price: 240, weight: '250ml', tags: ['Vegan', 'Eggless'], img: IMG.coldBrew, desc: 'Hand-brewed to order highlighting bright jasmine, bergamot, and stone-fruit floral acidity.' },
+      { id: 31, name: 'Ceremonial Uji Matcha Oat Latte', category: 'Specialty Coffees & Brews', price: 250, weight: '280ml', tags: ['Vegan', 'Eggless', 'Signature'], img: IMG.matcha, desc: 'First-harvest stone-ground Japanese matcha whisked to order with creamy barista oat milk.' },
+      { id: 32, name: '54% Belgian Couverture Thick Hot Chocolate', category: 'Specialty Coffees & Brews', price: 245, weight: '250ml', tags: ['Eggless', 'Signature'], img: IMG.hotChoc, desc: 'Melted real Belgian chocolate bars whisked with steamed milk and topped with torched marshmallow.' },
+      { id: 33, name: 'Orange Peel & Tonic Espresso Fizz', category: 'Specialty Coffees & Brews', price: 225, weight: '300ml', tags: ['Vegan', 'Eggless'], img: IMG.coldBrew, desc: 'Chilled double espresso layered over artisanal Indian tonic water and fresh Valencia orange zest.' },
+      { id: 34, name: 'Madagascar Vanilla Bean Affogato', category: 'Specialty Coffees & Brews', price: 220, weight: '180ml', tags: ['Eggless'], img: IMG.espresso, desc: 'House-churned vanilla bean gelato drowned in a piping-hot shot of our signature house espresso.' },
+      { id: 35, name: 'Kashmiri Kahwa & Rose Green Tea Infusion', category: 'Specialty Coffees & Brews', price: 175, weight: '300ml', tags: ['Vegan', 'Eggless'], img: IMG.matcha, desc: 'Fragrant green tea brewed with Pampore saffron strands, green cardamom, cinnamon, and slivered almonds.' },
+
+      // --- 4. CUSTOM CAKES & DESSERTS (10 Items) ---
+      { id: 36, name: '70% Belgian Dark Chocolate Truffle Cake (500g)', category: 'Custom Cakes & Desserts', price: 780, weight: '500g', tags: ['Eggless', 'Signature'], img: IMG.chocCake, desc: 'Moist dark cocoa sponge layered with silky single-origin ganache; customizable with inscription.' },
+      { id: 37, name: 'San Sebastian Burnt Basque Cheesecake (Slice)', category: 'Custom Cakes & Desserts', price: 265, weight: '165g', tags: ['Eggless', 'Signature'], img: IMG.cheesecake, desc: 'Caramelized deeply golden crust with an ultra-creamy, custard-like cream cheese center.' },
+      { id: 38, name: 'Classic Venetian Espresso Tiramisu Tub', category: 'Custom Cakes & Desserts', price: 295, weight: '200g', tags: ['Eggless', 'Signature'], img: IMG.tiramisu, desc: 'House-baked savoiardi dipped in dark espresso, layered with whipped mascarpone and Dutch cocoa.' },
+      { id: 39, name: 'Crimson Red Velvet & Cream Cheese Cake (500g)', category: 'Custom Cakes & Desserts', price: 750, weight: '500g', tags: ['Eggless'], img: IMG.redVelvet, desc: 'Velvety buttermilk cocoa layers frosted with tangy Philadelphia-style cream cheese icing.' },
+      { id: 40, name: 'Spiced Carrot, Walnut & Orange Cake (500g)', category: 'Custom Cakes & Desserts', price: 720, weight: '500g', tags: ['Eggless'], img: IMG.carrotCake, desc: 'Loaded with grated carrots, toasted Kashmir walnuts, warm spices, and maple cream frosting.' },
+      { id: 41, name: 'Fresh Mango & Mascarpone Chantilly Gateau (500g)', category: 'Custom Cakes & Desserts', price: 820, weight: '500g', tags: ['Eggless', 'Signature'], img: IMG.cheesecake, desc: 'Light vanilla chiffon sponge layered with Alphonso mango compote and whipped mascarpone.' },
+      { id: 42, name: 'Vegan Hazelnut Praline & Dark Ganache Torte', category: 'Custom Cakes & Desserts', price: 850, weight: '550g', tags: ['Vegan', 'Eggless'], img: IMG.chocCake, desc: '100% plant-based almond-cocoa sponge with crunchy roasted hazelnut gianduja and dark chocolate glaze.' },
+      { id: 43, name: 'French Lemon Meringue Tartlet', category: 'Custom Cakes & Desserts', price: 195, weight: '125g', tags: [], img: IMG.tart, desc: 'Crisp pâte sucrée shell filled with zesty Amalfi-style lemon curd and torched Swiss meringue.' },
+      { id: 44, name: 'Fudgy Sea-Salt Brownie & Blondie Box (4 pcs)', category: 'Custom Cakes & Desserts', price: 380, weight: '4 x 90g', tags: ['Eggless', 'Signature'], img: IMG.chocCake, desc: 'Two crackly-top Belgian chocolate brownies paired with two brown-butter white chocolate blondies.' },
+      { id: 45, name: 'Bespoke Celebration Tiered Cake Consultation Deposit', category: 'Custom Cakes & Desserts', price: 500, weight: 'Custom 1–5 Kg', tags: ['Eggless', 'Signature'], img: IMG.redVelvet, desc: 'Book a tasting & design session for weddings, birthdays, and anniversaries (deductible from final order).' },
+
+      // --- 5. SAVORY PLATES & BAKING KITS (10 Items) ---
+      { id: 46, name: 'Smashed Avocado, Feta & Pomegranate Sourdough', category: 'Savory Plates & Baking Kits', price: 320, weight: '280g Plate', tags: ['Eggless', 'Signature'], img: IMG.avoToast, desc: 'Toasted country sourdough topped with hass avocado, whipped feta, dukkah spice, and ruby pomegranate.' },
+      { id: 47, name: 'Truffle Wild Mushroom & Gruyère Croissant Melt', category: 'Savory Plates & Baking Kits', price: 340, weight: '260g Plate', tags: ['Eggless', 'Signature'], img: IMG.sandwich, desc: 'Buttery croissant filled with sautéed Himalayan forest mushrooms, thyme, and melted Gruyère.' },
+      { id: 48, name: 'Caprese Pesto & Burrata Focaccia Panini', category: 'Savory Plates & Baking Kits', price: 350, weight: '310g Plate', tags: ['Eggless'], img: IMG.sandwich, desc: 'Warm rosemary focaccia pressed with fresh basil pesto, heirloom tomatoes, and creamy burrata.' },
+      { id: 49, name: 'Spinach, Caramelized Onion & Goat Cheese Quiche', category: 'Savory Plates & Baking Kits', price: 260, weight: '210g Slice', tags: [], img: IMG.quiche, desc: 'Flaky shortcrust tart baked with organic baby spinach, sweet onions, and tangy chèvre.' },
+      { id: 50, name: 'Roasted Pumpkin & Halloumi Harvest Bowl', category: 'Savory Plates & Baking Kits', price: 330, weight: '360g Bowl', tags: ['Eggless'], img: IMG.avoToast, desc: 'Grilled halloumi, maple-roasted squash, quinoa, toasted seeds, and sourdough croutons.' },
+      { id: 51, name: 'Live "Doon Mother" Sourdough Starter Kit', category: 'Savory Plates & Baking Kits', price: 390, weight: 'Jar + Guide', tags: ['Vegan', 'Eggless', 'Signature'], img: IMG.flourKit, desc: 'Active 14-year-old wild sourdough culture in a glass jar with feeding schedule and beginner recipe booklet.' },
+      { id: 52, name: 'Stone-Milled High-Protein Bread Flour (2 Kg)', category: 'Savory Plates & Baking Kits', price: 280, weight: '2000g Pack', tags: ['Vegan', 'Eggless'], img: IMG.flourKit, desc: '13.5% protein unbleached artisan bread flour ideal for sourdough, focaccia, and pizza doughs.' },
+      { id: 53, name: '54.5% Belgian Dark Couverture Callets (500g)', category: 'Savory Plates & Baking Kits', price: 690, weight: '500g Pouch', tags: ['Vegan', 'Eggless', 'Signature'], img: IMG.beansBag, desc: 'Professional tempering chocolate drops for home bakers making ganaches, brownies, and truffles.' },
+      { id: 54, name: 'Rattan Banneton Proofing Basket & Lame Set', category: 'Savory Plates & Baking Kits', price: 650, weight: '9-Inch Kit', tags: ['Vegan', 'Eggless'], img: IMG.flourKit, desc: 'Natural Indonesian cane proofing basket with linen liner, stainless dough scraper, and scoring lame.' },
+      { id: 55, name: 'Signature House Espresso Roasted Beans (250g)', category: 'Savory Plates & Baking Kits', price: 460, weight: '250g Whole/Ground', tags: ['Vegan', 'Eggless', 'Signature'], img: IMG.beansBag, desc: 'Freshly roasted Chikmagalur AA specialty beans packed in a one-way degassing valve bag.' }
+    ];
+
+    // Application State
+    let activeCategory = 'All';
+    let activeDietary = 'all';
+    let cart = [];
+    let fulfillmentMode = 'pickup';
+
+    window.dataLayer = window.dataLayer || [];
+
+    function trackEvent(name, parameters = {}) {
+      const event = { event: name, ...parameters };
+      window.dataLayer.push(event);
+      try {
+        const key = 'ovenBeanAnalytics';
+        const events = JSON.parse(localStorage.getItem(key) || '[]');
+        events.push({ name, parameters, timestamp: new Date().toISOString() });
+        localStorage.setItem(key, JSON.stringify(events.slice(-100)));
+      } catch (_) {
+        // Analytics storage is optional and must never interrupt the user journey.
+      }
+    }
+
+    document.addEventListener('click', (event) => {
+      const tracked = event.target.closest('[data-track]');
+      if (tracked) {
+        trackEvent(tracked.dataset.track, {
+          label: tracked.textContent.trim().replace(/\s+/g, ' ').slice(0, 80)
+        });
+      }
+    });
+
+    // Initialize App on DOM Load
+    document.addEventListener('DOMContentLoaded', () => {
+      renderCatalog();
+      renderCart();
+      trackEvent('page_view', { page: 'home' });
+      const tomorrow = new Date();
+      tomorrow.setDate(tomorrow.getDate() + 1);
+      const dateInput = document.getElementById('booking-date');
+      if (dateInput) {
+        const tomorrowValue = tomorrow.toISOString().split('T')[0];
+        dateInput.value = tomorrowValue;
+        dateInput.min = tomorrowValue;
+      }
+    });
+
+    // Render Filtered Catalog Grid
+    function renderCatalog() {
+      const grid = document.getElementById('catalog-grid');
+      const emptyState = document.getElementById('empty-catalog-state');
+      const counter = document.getElementById('results-counter');
+      const searchQuery = document.getElementById('catalog-search').value.trim().toLowerCase();
+
+      const filtered = CATALOG_ITEMS.filter((item) => {
+        const matchesCat = activeCategory === 'All' || item.category === activeCategory;
+        const matchesDiet = activeDietary === 'all' || item.tags.includes(activeDietary);
+        const matchesSearch =
+          !searchQuery ||
+          item.name.toLowerCase().includes(searchQuery) ||
+          item.desc.toLowerCase().includes(searchQuery) ||
+          item.category.toLowerCase().includes(searchQuery) ||
+          item.tags.some((t) => t.toLowerCase().includes(searchQuery));
+        return matchesCat && matchesDiet && matchesSearch;
+      });
+
+      counter.innerHTML = `Showing <span class="font-bold text-espresso">${filtered.length}</span> of ${CATALOG_ITEMS.length} artisan items`;
+
+      if (filtered.length === 0) {
+        grid.innerHTML = '';
+        emptyState.classList.remove('hidden');
+        return;
+      }
+
+      emptyState.classList.add('hidden');
+      grid.innerHTML = filtered
+        .map((item) => {
+          const badgeHtml = item.tags
+            .map((tag) => {
+              let colorClass = 'bg-sand text-espresso';
+              if (tag === 'Vegan') colorClass = 'bg-sage/15 text-sage';
+              if (tag === 'Eggless') colorClass = 'bg-emerald-900/10 text-emerald-800';
+              if (tag === 'Signature') colorClass = 'bg-terracotta text-white';
+              return `<span class="px-2.5 py-0.5 rounded-full text-[10px] font-bold uppercase tracking-wider ${colorClass}">${tag === 'Signature' ? '★ Bestseller' : tag}</span>`;
+            })
+            .join('');
+
+          const safeTitle = item.name.replace(/'/g, "\\'");
+
+          return `
+            <article class="menu-card bg-white rounded-3xl overflow-hidden border border-espresso/10 flex flex-col justify-between">
+              <div>
+                <div onclick="openQuickView(${item.id})" class="relative aspect-[4/3] bg-sand overflow-hidden cursor-pointer group">
+                  <img
+                    src="${item.img}"
+                    alt="${item.name}"
+                    loading="lazy"
+                    onerror="handleImgError(this, '${safeTitle}')"
+                    class="w-full h-full object-cover"
+                  />
+                  <span class="absolute top-3 left-3 px-3 py-1 rounded-full bg-espresso/85 backdrop-blur-xs text-cream text-[11px] font-semibold">
+                    #${String(item.id).padStart(2, '0')} • ${item.weight}
+                  </span>
+                  <span class="absolute bottom-3 right-3 px-3 py-1.5 rounded-xl bg-white/95 text-espresso text-[11px] font-bold opacity-0 group-hover:opacity-100 transition-opacity shadow-sm">
+                    Quick View
+                  </span>
+                </div>
+
+                <div class="p-5 space-y-2.5">
+                  <div class="flex flex-wrap gap-1.5">${badgeHtml}</div>
+                  <p class="text-[11px] font-semibold uppercase tracking-wider text-terracotta">${item.category}</p>
+                  <h3 onclick="openQuickView(${item.id})" class="font-serif text-lg font-bold text-espresso leading-snug hover:text-terracotta transition-colors cursor-pointer">${item.name}</h3>
+                  <p class="text-xs text-roast/80 leading-relaxed line-clamp-2">${item.desc}</p>
+                </div>
+              </div>
+
+              <div class="px-5 pb-5 pt-3 border-t border-espresso/10 flex items-center justify-between gap-2">
+                <div>
+                  <span class="text-[11px] text-roast/60 block">Price</span>
+                  <span class="font-serif text-xl font-bold text-espresso">₹${item.price}</span>
+                </div>
+                <div class="flex items-center gap-2">
+                  <button
+                    onclick="openQuickView(${item.id})"
+                    class="px-3 py-2.5 rounded-xl bg-cream hover:bg-sand text-espresso border border-espresso/10 text-xs font-semibold transition-colors cursor-pointer"
+                  >
+                    Details
+                  </button>
+                  <button
+                    onclick="addToCart(${item.id})"
+                    class="inline-flex items-center gap-1 px-3.5 py-2.5 rounded-xl bg-espresso hover:bg-terracotta text-cream text-xs font-bold transition-colors cursor-pointer"
+                  >
+                    <span>+ Add to Bag</span>
+                  </button>
+                </div>
+              </div>
+            </article>
+          `;
+        })
+        .join('');
+    }
+
+    // Quick View Detail Modal
+    function openQuickView(itemId) {
+      const item = CATALOG_ITEMS.find((i) => i.id === itemId);
+      if (!item) return;
+
+      const badgeHtml = item.tags
+        .map((tag) => {
+          let colorClass = 'bg-sand text-espresso';
+          if (tag === 'Vegan') colorClass = 'bg-sage/15 text-sage';
+          if (tag === 'Eggless') colorClass = 'bg-emerald-900/10 text-emerald-800';
+          if (tag === 'Signature') colorClass = 'bg-terracotta text-white';
+          return `<span class="px-3 py-1 rounded-full text-xs font-bold uppercase tracking-wider ${colorClass}">${tag === 'Signature' ? '★ Bestseller' : tag}</span>`;
+        })
+        .join('');
+
+      const safeTitle = item.name.replace(/'/g, "\\'");
+
+      document.getElementById('quick-view-content').innerHTML = `
+        <div class="grid grid-cols-1 md:grid-cols-2">
+          <div class="aspect-square md:aspect-auto bg-sand relative">
+            <img
+              src="${item.img}"
+              alt="${item.name}"
+              onerror="handleImgError(this, '${safeTitle}')"
+              class="w-full h-full object-cover"
+            />
+          </div>
+          <div class="p-6 sm:p-8 flex flex-col justify-between space-y-5">
+            <div class="space-y-3">
+              <div class="flex items-center justify-between">
+                <span class="text-xs font-bold uppercase tracking-widest text-terracotta">${item.category}</span>
+                <button onclick="hideQuickView()" class="w-8 h-8 rounded-xl bg-cream hover:bg-sand text-espresso font-bold cursor-pointer">✕</button>
+              </div>
+              <h3 class="font-serif text-2xl font-bold text-espresso leading-tight">${item.name}</h3>
+              <div class="flex flex-wrap gap-1.5">${badgeHtml}</div>
+              <p class="text-sm text-roast/90 leading-relaxed pt-1">${item.desc}</p>
+              <div class="p-3.5 rounded-2xl bg-cream border border-espresso/10 text-xs text-roast space-y-1">
+                <p><strong>Portion / Pack Size:</strong> ${item.weight}</p>
+                <p><strong>Bakehouse Preparation:</strong> Freshly crafted daily at Rajpur Road, Dehradun</p>
+              </div>
+            </div>
+            <div class="pt-4 border-t border-espresso/10 flex items-center justify-between gap-4">
+              <div>
+                <span class="text-xs text-roast/60 block">Price (Incl. Packaging)</span>
+                <span class="font-serif text-2xl font-bold text-espresso">₹${item.price}</span>
+              </div>
+              <button
+                onclick="addToCart(${item.id}); hideQuickView();"
+                class="px-6 py-3.5 rounded-2xl bg-terracotta hover:bg-terracottaDark text-white text-sm font-bold shadow-md transition-colors cursor-pointer"
+              >
+                + Add to Order Bag
+              </button>
+            </div>
+          </div>
+        </div>
+      `;
+
+      const modal = document.getElementById('quick-view-modal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+
+    function hideQuickView() {
+      const modal = document.getElementById('quick-view-modal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    function closeQuickView(event) {
+      if (event.target.id === 'quick-view-modal') {
+        hideQuickView();
+      }
+    }
+
+    // Filter Handlers
+    function setCategoryFilter(category) {
+      activeCategory = category;
+      document.querySelectorAll('.cat-pill').forEach((btn) => {
+        if (btn.dataset.cat === category) {
+          btn.className = 'cat-pill active-cat shrink-0 px-4 py-2.5 rounded-xl text-xs sm:text-sm font-semibold bg-terracotta text-white shadow-sm transition-all cursor-pointer';
+        } else {
+          btn.className = 'cat-pill shrink-0 px-4 py-2.5 rounded-xl text-xs sm:text-sm font-semibold bg-cream hover:bg-sand text-espresso border border-espresso/10 transition-all cursor-pointer';
+        }
+      });
+      renderCatalog();
+    }
+
+    function setDietaryFilter(diet) {
+      activeDietary = diet;
+      document.querySelectorAll('.diet-pill').forEach((btn) => {
+        if (btn.dataset.diet === diet) {
+          btn.className = 'diet-pill active-diet px-3.5 py-2 rounded-xl text-xs font-semibold bg-espresso text-cream transition-all cursor-pointer';
+        } else {
+          btn.className = 'diet-pill px-3.5 py-2 rounded-xl text-xs font-semibold bg-cream hover:bg-sand text-espresso border border-espresso/10 transition-all cursor-pointer';
+        }
+      });
+      renderCatalog();
+    }
+
+    function applyFilters() {
+      renderCatalog();
+    }
+
+    function resetAllFilters() {
+      document.getElementById('catalog-search').value = '';
+      setCategoryFilter('All');
+      setDietaryFilter('all');
+    }
+
+    // Cart & Order Drawer Logic
+    function addToCart(itemId) {
+      const product = CATALOG_ITEMS.find((i) => i.id === itemId);
+      if (!product) return;
+
+      const existing = cart.find((c) => c.id === itemId);
+      if (existing) {
+        existing.qty += 1;
+      } else {
+        cart.push({ ...product, qty: 1 });
+      }
+      renderCart();
+      trackEvent('add_to_cart', { item_id: product.id, item_name: product.name, value: product.price });
+      showToast(`Added "${product.name}" to your Order Bag!`);
+    }
+
+    function updateCartQty(itemId, delta) {
+      const idx = cart.findIndex((c) => c.id === itemId);
+      if (idx === -1) return;
+      cart[idx].qty += delta;
+      if (cart[idx].qty <= 0) {
+        cart.splice(idx, 1);
+      }
+      renderCart();
+    }
+
+    function setFulfillmentMode(mode) {
+      fulfillmentMode = mode;
+      const pickupBtn = document.getElementById('fulfill-pickup');
+      const deliveryBtn = document.getElementById('fulfill-delivery');
+      const addressField = document.getElementById('delivery-address-field');
+      const addressInput = document.getElementById('order-address');
+      if (mode === 'pickup') {
+        pickupBtn.className = 'py-2 px-3 rounded-lg text-xs font-bold bg-espresso text-cream transition-all cursor-pointer';
+        deliveryBtn.className = 'py-2 px-3 rounded-lg text-xs font-bold text-espresso hover:bg-cream transition-all cursor-pointer';
+        addressField.classList.add('hidden');
+        addressInput.required = false;
+      } else {
+        deliveryBtn.className = 'py-2 px-3 rounded-lg text-xs font-bold bg-espresso text-cream transition-all cursor-pointer';
+        pickupBtn.className = 'py-2 px-3 rounded-lg text-xs font-bold text-espresso hover:bg-cream transition-all cursor-pointer';
+        addressField.classList.remove('hidden');
+        addressInput.required = true;
+      }
+      renderCart();
+    }
+
+    function renderCart() {
+      const container = document.getElementById('cart-items-container');
+      const countBadge = document.getElementById('nav-cart-count');
+      const subtotalEl = document.getElementById('cart-subtotal');
+      const taxEl = document.getElementById('cart-tax');
+      const totalEl = document.getElementById('cart-total');
+      const deliveryRow = document.getElementById('delivery-fee-row');
+
+      const totalQty = cart.reduce((sum, item) => sum + item.qty, 0);
+      countBadge.textContent = totalQty;
+
+      if (cart.length === 0) {
+        container.innerHTML = `
+          <div class="text-center py-16 space-y-3">
+            <div class="w-16 h-16 rounded-2xl bg-sand mx-auto flex items-center justify-center text-espresso">
+              <svg class="w-8 h-8 text-terracotta" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z" />
+              </svg>
+            </div>
+            <p class="font-serif text-xl font-bold text-espresso">Your Order Bag is Empty</p>
+            <p class="text-xs text-roast/75 max-w-xs mx-auto">Browse our 55 artisan breads, pastries, specialty coffees, cakes, and baking kits to add items.</p>
+          </div>
+        `;
+        subtotalEl.textContent = '₹0';
+        taxEl.textContent = '₹0';
+        totalEl.textContent = '₹0';
+        deliveryRow.classList.add('hidden');
+        return;
+      }
+
+      let subtotal = 0;
+      container.innerHTML = cart
+        .map((item) => {
+          subtotal += item.price * item.qty;
+          const safeTitle = item.name.replace(/'/g, "\\'");
+          return `
+            <div class="flex items-center gap-3.5 p-3.5 rounded-2xl bg-white border border-espresso/10">
+              <img src="${item.img}" alt="${item.name}" onerror="handleImgError(this, '${safeTitle}')" class="w-16 h-16 rounded-xl object-cover bg-sand shrink-0" />
+              <div class="flex-1 min-w-0">
+                <h4 class="font-serif text-sm font-bold text-espresso truncate">${item.name}</h4>
+                <p class="text-xs text-roast/70">₹${item.price} • ${item.weight}</p>
+                <div class="flex items-center gap-2.5 mt-2">
+                  <button onclick="updateCartQty(${item.id}, -1)" class="w-7 h-7 rounded-lg bg-cream hover:bg-sand font-bold text-sm cursor-pointer">−</button>
+                  <span class="text-xs font-bold w-5 text-center">${item.qty}</span>
+                  <button onclick="updateCartQty(${item.id}, 1)" class="w-7 h-7 rounded-lg bg-cream hover:bg-sand font-bold text-sm cursor-pointer">+</button>
+                </div>
+              </div>
+              <div class="font-bold text-sm text-espresso">₹${item.price * item.qty}</div>
+            </div>
+          `;
+        })
+        .join('');
+
+      const tax = Math.round(subtotal * 0.05);
+      const deliveryFee = fulfillmentMode === 'delivery' ? 40 : 0;
+      if (fulfillmentMode === 'delivery') {
+        deliveryRow.classList.remove('hidden');
+      } else {
+        deliveryRow.classList.add('hidden');
+      }
+
+      subtotalEl.textContent = `₹${subtotal}`;
+      taxEl.textContent = `₹${tax}`;
+      totalEl.textContent = `₹${subtotal + tax + deliveryFee}`;
+    }
+
+    function toggleCartDrawer(open) {
+      const drawer = document.getElementById('cart-drawer');
+      const backdrop = document.getElementById('cart-drawer-backdrop');
+      if (open) {
+        backdrop.classList.remove('hidden');
+        drawer.classList.remove('translate-x-full');
+      } else {
+        backdrop.classList.add('hidden');
+        drawer.classList.add('translate-x-full');
+      }
+    }
+
+    async function checkoutOrder(event) {
+      event.preventDefault();
+      if (cart.length === 0) {
+        showToast('Please add at least one item to your bag first.');
+        return;
+      }
+      const button = document.getElementById('order-submit-btn');
+      const status = document.getElementById('order-status');
+      button.disabled = true;
+      button.textContent = 'Saving inquiry…';
+      status.textContent = '';
+      try {
+        const response = await fetch('/api/orders', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            name: document.getElementById('order-name').value.trim(),
+            phone: document.getElementById('order-phone').value.trim(),
+            address: document.getElementById('order-address').value.trim(),
+            fulfillment: fulfillmentMode,
+            items: cart.map(({ id, name, price, qty }) => ({ id, name, price, qty }))
+          })
+        });
+        const result = await response.json();
+        if (!response.ok) throw new Error(result.error || 'Could not save your order inquiry.');
+        const submittedItemCount = cart.length;
+        cart = [];
+        document.getElementById('order-form').reset();
+        setFulfillmentMode('pickup');
+        renderCart();
+        toggleCartDrawer(false);
+        trackEvent('order_inquiry_submit', { inquiry_id: result.id, item_count: submittedItemCount });
+        showToast(`Inquiry ${result.id} saved. The café will contact you to confirm.`);
+      } catch (error) {
+        status.textContent = getRequestErrorMessage(error, 'order inquiry');
+      } finally {
+        button.disabled = false;
+        button.textContent = 'Save Order Inquiry';
+      }
+    }
+
+    // Mobile Menu Toggle
+    function toggleMobileMenu() {
+      const menu = document.getElementById('mobile-menu');
+      menu.classList.toggle('hidden');
+    }
+
+    // Dual-Mode Reservation & Custom Cake Tab Switcher
+    function selectBookingTab(type) {
+      const tableBtn = document.getElementById('tab-btn-table');
+      const cakeBtn = document.getElementById('tab-btn-cake');
+      const hiddenInput = document.getElementById('booking-type');
+      const sizeLabel = document.getElementById('size-label');
+      const sizeSelect = document.getElementById('booking-size');
+      const submitBtn = document.getElementById('booking-submit-btn');
+
+      if (type === 'cake') {
+        hiddenInput.value = 'cake';
+        cakeBtn.className = 'py-3 px-4 rounded-xl text-xs sm:text-sm font-bold bg-espresso text-cream transition-all cursor-pointer';
+        tableBtn.className = 'py-3 px-4 rounded-xl text-xs sm:text-sm font-bold text-espresso hover:bg-sand transition-all cursor-pointer';
+        sizeLabel.textContent = 'Cake Weight / Box';
+        sizeSelect.innerHTML = `
+          <option value="500g Celebration Cake">500g Celebration Cake</option>
+          <option value="1 Kg Custom Cake">1 Kg Custom Cake</option>
+          <option value="2 Kg Tiered Cake">2 Kg Tiered Cake</option>
+          <option value="Corporate Pastry Box (20+ pcs)">Corporate Pastry Box (20+ pcs)</option>
+        `;
+        submitBtn.textContent = 'Submit Custom Cake Inquiry';
+      } else {
+        hiddenInput.value = 'table';
+        tableBtn.className = 'py-3 px-4 rounded-xl text-xs sm:text-sm font-bold bg-espresso text-cream transition-all cursor-pointer';
+        cakeBtn.className = 'py-3 px-4 rounded-xl text-xs sm:text-sm font-bold text-espresso hover:bg-sand transition-all cursor-pointer';
+        sizeLabel.textContent = 'Party Size';
+        sizeSelect.innerHTML = `
+          <option value="2 Guests">2 Guests (Cozy Table)</option>
+          <option value="4 Guests">4 Guests (Garden Courtyard)</option>
+          <option value="6+ Guests">6+ Guests (Family Booth)</option>
+        `;
+        submitBtn.textContent = 'Confirm Table Reservation';
+      }
+    }
+
+    async function handleBookingSubmit(event) {
+      event.preventDefault();
+      const form = event.target;
+      const selectedType = document.getElementById('booking-type').value;
+      const button = document.getElementById('booking-submit-btn');
+      const status = document.getElementById('booking-status');
+      const booking = {
+        name: document.getElementById('guest-name').value.trim(),
+        phone: document.getElementById('guest-phone').value.trim(),
+        type: selectedType,
+        date: document.getElementById('booking-date').value,
+        size: document.getElementById('booking-size').value,
+        time: document.getElementById('booking-time').value,
+        notes: document.getElementById('booking-notes').value.trim()
+      };
+      button.disabled = true;
+      button.textContent = 'Saving request…';
+      status.textContent = '';
+      try {
+        const response = await fetch('/api/bookings', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(booking)
+        });
+        const result = await response.json();
+        if (!response.ok || !result.token) throw new Error(result.error || 'Could not save your request.');
+        form.reset();
+        selectBookingTab(selectedType === 'cake' ? 'cake' : 'table');
+        const tomorrow = new Date();
+        tomorrow.setDate(tomorrow.getDate() + 1);
+        document.getElementById('booking-date').value = tomorrow.toISOString().split('T')[0];
+        showBookingConfirmation(booking, result.token);
+        trackEvent(selectedType === 'cake' ? 'cake_inquiry_submit' : 'table_reservation_submit', {
+          inquiry_token: result.token
+        });
+        status.textContent = `Request saved. Reference token: ${result.token}.`;
+      } catch (error) {
+        status.textContent = getRequestErrorMessage(error, 'request');
+      } finally {
+        button.disabled = false;
+      }
+    }
+
+    function showBookingConfirmation(booking, token) {
+      const values = {
+        'confirmation-token': token,
+        'confirmation-type': booking.type === 'cake' ? 'Custom cake inquiry' : 'Café table reservation',
+        'confirmation-name': booking.name,
+        'confirmation-phone': booking.phone,
+        'confirmation-date': new Date(`${booking.date}T00:00:00`).toLocaleDateString(),
+        'confirmation-size': booking.size,
+        'confirmation-time': booking.time,
+        'confirmation-notes': booking.notes || 'None'
+      };
+      Object.entries(values).forEach(([id, value]) => {
+        document.getElementById(id).textContent = value;
+      });
+      document.getElementById('confirmation-size-label').textContent =
+        booking.type === 'cake' ? 'Cake size / box' : 'Party size';
+      const modal = document.getElementById('booking-confirmation-modal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+      document.getElementById('close-booking-confirmation').focus();
+    }
+
+    function closeBookingConfirmation(event) {
+      if (event && event.target.id !== 'booking-confirmation-modal') return;
+      const modal = document.getElementById('booking-confirmation-modal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    function getRequestErrorMessage(error, requestLabel) {
+      if (error instanceof TypeError) {
+        return 'Cannot reach the database server. Run "python server.py", then open this site at http://127.0.0.1:8000.';
+      }
+      return error.message || `Could not save your ${requestLabel}. Please try again.`;
+    }
+
+    // Toast Notification Helper
+    function showToast(message) {
+      const container = document.getElementById('toast-container');
+      const toast = document.createElement('div');
+      toast.className = 'toast-enter pointer-events-auto bg-espresso text-cream px-4 py-3.5 rounded-2xl shadow-2xl border border-white/15 flex items-center gap-3 text-xs sm:text-sm';
+      toast.innerHTML = `
+        <span class="w-2.5 h-2.5 rounded-full bg-terracotta shrink-0"></span>
+        <span class="flex-1 font-medium">${message}</span>
+      `;
+      container.appendChild(toast);
+      setTimeout(() => {
+        toast.style.opacity = '0';
+        toast.style.transition = 'opacity 0.3s ease';
+        setTimeout(() => toast.remove(), 300);
+      }, 3600);
+    }
+  </script>
+</body>
+</html>
